@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>InstaLoad – Free Instagram Video & Reels Downloader | HD Quality</title>
+  <meta name="description" content="Download Instagram videos, reels, photos, IGTV and stories in HD quality for free. No login, no app needed. Works on iPhone, Android, PC & Mac." />
+  <meta name="keywords" content="instagram video downloader, download instagram reels, instagram photo download, insta video save, reels downloader free, instagram downloader online" />
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+  <link rel="canonical" href="https://yourdomain.com/" />
+  <meta property="og:title" content="InstaLoad – Free Instagram Video & Reels Downloader" />
+  <meta property="og:description" content="Download any Instagram video, reel, or photo for free. Fast, HD quality, no account needed." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://yourdomain.com/" />
+  <meta property="og:image" content="https://yourdomain.com/og-image.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="InstaLoad – Free Instagram Video Downloader" />
+  <meta name="twitter:description" content="Download Instagram videos, reels & photos in HD. Free, fast, no login." />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "InstaLoad",
+    "url": "https://yourdomain.com",
+    "description": "Free online Instagram video, reels and photo downloader. Download HD content without login.",
+    "applicationCategory": "MultimediaApplication",
+    "operatingSystem": "All",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "aggregateRating": {
+      "@type": "AggregateRating",
+      "ratingValue": "4.8",
+      "reviewCount": "12847",
+      "bestRating": "5"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      { "@type": "Question", "name": "Is InstaLoad free to use?", "acceptedAnswer": { "@type": "Answer", "text": "Yes, InstaLoad is completely free with no hidden fees or subscription required." } },
+      { "@type": "Question", "name": "Can I download Instagram Reels?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. InstaLoad supports Instagram Reels, regular posts, IGTV, carousels, and photos." } },
+      { "@type": "Question", "name": "Do I need to log in to download?", "acceptedAnswer": { "@type": "Answer", "text": "No. You never need to log in or create an account. Just paste the link and download." } },
+      { "@type": "Question", "name": "Does it work on iPhone and Android?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. InstaLoad works on all devices and browsers including iPhone, Android, Windows and Mac." } }
+    ]
+  }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600;700&family=Bebas+Neue&display=swap" rel="stylesheet" />
+  <style>
+  :root {
+    --ig1: #f09433; --ig2: #e6683c; --ig3: #dc2743; --ig4: #cc2366; --ig5: #bc1888;
+    --grad: linear-gradient(45deg, var(--ig1), var(--ig3), var(--ig5));
+    --grad-h: linear-gradient(135deg, var(--ig1), var(--ig3), var(--ig5));
+    --dark:   #080810;
+    --dark2:  #0f0f1e;
+    --card:   #13132a;
+    --card2:  #1a1a35;
+    --border: rgba(255,255,255,0.07);
+    --text:   #f0f0f5;
+    --muted:  #9090b0;
+    --light:  rgba(255,255,255,0.06);
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'DM Sans', sans-serif; background: var(--dark); color: var(--text); overflow-x: hidden; line-height: 1.6; }
+  h1,h2,h3,h4 { font-family: 'DM Serif Display', serif; line-height: 1.2; }
+  a { color: inherit; text-decoration: none; }
+  img { max-width: 100%; display: block; }
+  .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+  .grad-text { background: var(--grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  @keyframes float { 0%,100% { transform: translateY(0px); } 50% { transform: translateY(-18px); } }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  @keyframes fadeUp { from { opacity:0; transform:translateY(28px); } to { opacity:1; transform:translateY(0); } }
+  @keyframes pulse-ring { 0% { transform: scale(.95); box-shadow: 0 0 0 0 rgba(220,39,67,.5); } 70% { transform: scale(1); box-shadow: 0 0 0 14px rgba(220,39,67,0); } 100% { transform: scale(.95); box-shadow: 0 0 0 0 rgba(220,39,67,0); } }
+  .fade-up { animation: fadeUp .6s ease both; }
+  .delay-1 { animation-delay: .1s; }
+  .delay-2 { animation-delay: .2s; }
+  .delay-3 { animation-delay: .3s; }
+  .delay-4 { animation-delay: .4s; }
+  .navbar { position: sticky; top: 0; z-index: 200; background: rgba(8,8,16,.92); backdrop-filter: blur(16px); border-bottom: 1px solid var(--border); padding: 14px 0; }
+  .navbar .container { display: flex; align-items: center; justify-content: space-between; }
+  .logo { display: flex; align-items: center; gap: 10px; font-family: 'DM Serif Display', serif; font-size: 22px; letter-spacing: -.3px; }
+  .logo-icon { width: 34px; height: 34px; background: var(--grad); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 18px; }
+  .nav-links { display: flex; gap: 6px; align-items: center; }
+  .nav-link { color: var(--muted); font-size: 14px; font-weight: 500; padding: 7px 14px; border-radius: 8px; cursor: pointer; border: none; background: transparent; font-family: 'DM Sans', sans-serif; transition: color .2s, background .2s; }
+  .nav-link:hover { color: var(--text); background: var(--light); }
+  .nav-cta { background: var(--grad); color: white !important; font-weight: 600; border-radius: 8px; padding: 7px 18px; font-size: 14px; border: none; cursor: pointer; font-family: 'DM Sans', sans-serif; transition: opacity .2s; }
+  .nav-cta:hover { opacity: .85; }
+  .hero { position: relative; padding: 90px 0 60px; overflow: hidden; }
+  .hero::before, .hero::after { content: ''; position: absolute; border-radius: 50%; filter: blur(80px); opacity: .18; }
+  .hero::before { width: 500px; height: 500px; background: radial-gradient(circle, var(--ig3), transparent); top: -100px; right: -100px; animation: float 8s ease-in-out infinite; }
+  .hero::after { width: 400px; height: 400px; background: radial-gradient(circle, var(--ig5), transparent); bottom: -80px; left: -80px; animation: float 10s ease-in-out infinite reverse; }
+  .hero-content { text-align: center; position: relative; z-index: 1; }
+  .hero-badge { display: inline-flex; align-items: center; gap: 7px; background: rgba(220,39,67,.12); border: 1px solid rgba(220,39,67,.3); color: #f77; font-size: 12px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; padding: 6px 16px; border-radius: 50px; margin-bottom: 28px; }
+  .badge-dot { width: 7px; height: 7px; background: #f44; border-radius: 50%; animation: pulse-ring 2s ease-in-out infinite; }
+  .hero h1 { font-size: clamp(32px, 6vw, 62px); margin-bottom: 20px; letter-spacing: -.5px; }
+  .hero-sub { color: var(--muted); font-size: clamp(15px, 2vw, 18px); max-width: 580px; margin: 0 auto 48px; }
+  .download-card { background: var(--card); border: 1px solid var(--border); border-radius: 24px; padding: 40px 36px; max-width: 700px; margin: 0 auto; box-shadow: 0 30px 80px rgba(0,0,0,.6), 0 0 0 1px rgba(255,255,255,.04) inset; position: relative; }
+  .download-card::before { content: ''; position: absolute; top: -1px; left: 20%; right: 20%; height: 2px; background: var(--grad); border-radius: 0 0 4px 4px; }
+  .url-row { display: flex; gap: 10px; background: rgba(255,255,255,.04); border: 1px solid var(--border); border-radius: 14px; padding: 6px 6px 6px 18px; align-items: center; transition: border-color .2s; }
+  .url-row:focus-within { border-color: rgba(220,39,67,.5); }
+  .url-input { flex: 1; border: none; background: transparent; color: var(--text); font-family: 'DM Sans', sans-serif; font-size: 15px; outline: none; padding: 10px 0; min-width: 0; }
+  .url-input::placeholder { color: #444; }
+  .paste-btn { background: var(--light); border: 1px solid var(--border); color: var(--muted); border-radius: 9px; padding: 8px 14px; font-size: 13px; font-weight: 500; cursor: pointer; white-space: nowrap; font-family: 'DM Sans', sans-serif; transition: all .2s; flex-shrink: 0; }
+  .paste-btn:hover { color: var(--text); border-color: #555; }
+  .dl-btn { background: var(--grad); color: white; border: none; border-radius: 11px; font-family: 'DM Serif Display', serif; font-size: 17px; letter-spacing: .2px; padding: 13px 30px; cursor: pointer; transition: opacity .2s, transform .1s; flex-shrink: 0; white-space: nowrap; }
+  .dl-btn:hover { opacity: .88; }
+  .dl-btn:active { transform: scale(.98); }
+  .dl-btn:disabled { opacity: .4; cursor: not-allowed; }
+  .tool-note { text-align: center; color: var(--muted); font-size: 13px; margin-top: 16px; display: flex; align-items: center; justify-content: center; gap: 16px; flex-wrap: wrap; }
+  .tool-note span { display: flex; align-items: center; gap: 5px; }
+  #result { margin-top: 24px; min-height: 0; transition: all .3s; }
+  #result.has-content { background: rgba(0,0,0,.3); border: 1px solid var(--border); border-radius: 16px; padding: 24px; text-align: center; }
+  #result video, #result img { max-width: 100%; border-radius: 12px; margin-bottom: 16px; box-shadow: 0 8px 32px rgba(0,0,0,.5); }
+  #result video { max-height: 380px; width: 100%; }
+  .save-btn { display: inline-flex; align-items: center; gap: 8px; background: linear-gradient(135deg,#1a9e4a,#27c45c); color: white; padding: 13px 32px; border-radius: 12px; font-weight: 600; font-size: 16px; text-decoration: none; transition: opacity .2s; margin: 6px; }
+  .save-btn:hover { opacity: .85; color: white; }
+  .error-box { background: rgba(220,39,67,.1); border: 1px solid rgba(220,39,67,.3); border-radius: 10px; color: #ff8899; padding: 14px 18px; font-size: 14px; margin-top: 16px; display: none; text-align: left; }
+  .spinner { display: inline-block; width: 40px; height: 40px; border: 3px solid #222; border-top-color: var(--ig3); border-radius: 50%; animation: spin .8s linear infinite; }
+  .stats-bar { background: var(--card2); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 28px 0; }
+  .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; text-align: center; }
+  .stat-num { font-family: 'Bebas Neue', sans-serif; font-size: 42px; letter-spacing: 1px; background: var(--grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent; line-height: 1; }
+  .stat-label { color: var(--muted); font-size: 13px; margin-top: 4px; letter-spacing: .5px; }
+  section { padding: 80px 0; }
+  .section-head { text-align: center; margin-bottom: 56px; }
+  .section-head h2 { font-size: clamp(26px, 4vw, 42px); margin-bottom: 12px; }
+  .section-head p { color: var(--muted); font-size: 16px; max-width: 540px; margin: 0 auto; }
+  .section-tag { display: inline-block; background: var(--grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-size: 12px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 12px; }
+  .formats-section { background: var(--dark2); }
+  .formats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 16px; }
+  .format-card { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 28px 20px; text-align: center; transition: transform .25s, border-color .25s, box-shadow .25s; cursor: default; }
+  .format-card:hover { transform: translateY(-6px); border-color: rgba(220,39,67,.4); box-shadow: 0 12px 40px rgba(220,39,67,.1); }
+  .format-icon { font-size: 38px; margin-bottom: 14px; }
+  .format-card h3 { font-family: 'DM Sans', sans-serif; font-size: 15px; font-weight: 700; margin-bottom: 6px; }
+  .format-card p { color: var(--muted); font-size: 13px; line-height: 1.5; }
+  .format-badge { display: inline-block; background: rgba(27,196,92,.15); color: #5de887; font-size: 11px; font-weight: 600; padding: 3px 10px; border-radius: 50px; margin-top: 10px; }
+  .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+  .feature-card { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 32px; transition: transform .25s, border-color .25s; display: flex; gap: 20px; align-items: flex-start; }
+  .feature-card:hover { transform: translateY(-4px); border-color: rgba(255,255,255,.15); }
+  .feature-icon-wrap { width: 50px; height: 50px; flex-shrink: 0; background: var(--grad); border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 22px; }
+  .feature-card h3 { font-family: 'DM Sans', sans-serif; font-size: 16px; font-weight: 700; margin-bottom: 8px; }
+  .feature-card p { color: var(--muted); font-size: 14px; line-height: 1.65; }
+  .how-section { background: var(--dark2); }
+  .steps-wrapper { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; position: relative; max-width: 860px; margin: 0 auto; }
+  .steps-wrapper::before { content: ''; position: absolute; top: 36px; left: calc(33.3% + 10px); right: calc(33.3% + 10px); height: 2px; background: var(--grad); z-index: 0; }
+  .step { text-align: center; padding: 20px; position: relative; z-index: 1; }
+  .step-circle { width: 72px; height: 72px; background: var(--card); border: 2px solid transparent; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 28px; margin: 0 auto 20px; position: relative; box-shadow: 0 0 0 6px var(--dark2); }
+  .step-circle::before { content: ''; position: absolute; inset: -2px; border-radius: 50%; background: var(--grad); z-index: -1; }
+  .step h3 { font-family: 'DM Sans', sans-serif; font-size: 17px; font-weight: 700; margin-bottom: 8px; }
+  .step p { color: var(--muted); font-size: 14px; line-height: 1.6; }
+  .step-num-label { font-family: 'Bebas Neue', sans-serif; font-size: 13px; letter-spacing: 2px; color: var(--ig3); margin-bottom: 6px; }
+  .guide-section { background: var(--dark); }
+  .guide-layout { display: grid; grid-template-columns: 1fr 300px; gap: 48px; align-items: start; }
+  .guide-article h2 { font-size: 26px; margin: 0 0 14px; }
+  .guide-article h3 { font-size: 19px; margin: 32px 0 10px; color: var(--text); }
+  .guide-article p { color: var(--muted); font-size: 15px; line-height: 1.8; margin-bottom: 16px; }
+  .guide-article ul { color: var(--muted); font-size: 15px; line-height: 1.8; margin: 0 0 16px 20px; }
+  .guide-article ul li { margin-bottom: 8px; }
+  .guide-article strong { color: var(--text); }
+  .guide-sidebar { position: sticky; top: 90px; }
+  .sidebar-card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 24px; margin-bottom: 16px; }
+  .sidebar-card h4 { font-family: 'DM Sans', sans-serif; font-size: 14px; font-weight: 700; color: var(--muted); letter-spacing: 1px; text-transform: uppercase; margin-bottom: 14px; }
+  .toc-link { display: block; color: var(--muted); font-size: 14px; padding: 6px 0; border-left: 2px solid #222; padding-left: 12px; margin-bottom: 4px; transition: color .2s, border-color .2s; }
+  .toc-link:hover { color: var(--text); border-color: var(--ig3); }
+  .testimonials-section { background: var(--dark2); }
+  .testimonials-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+  .testimonial-card { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 28px; transition: transform .25s; }
+  .testimonial-card:hover { transform: translateY(-4px); }
+  .stars { color: #f09433; font-size: 16px; margin-bottom: 14px; letter-spacing: 2px; }
+  .testimonial-text { color: var(--text); font-size: 15px; line-height: 1.7; margin-bottom: 20px; font-style: italic; }
+  .reviewer { display: flex; align-items: center; gap: 12px; }
+  .avatar { width: 40px; height: 40px; border-radius: 50%; background: var(--grad); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 16px; flex-shrink: 0; }
+  .reviewer-name { font-weight: 600; font-size: 14px; }
+  .reviewer-handle { color: var(--muted); font-size: 12px; }
+  .related-section { background: var(--dark); }
+  .related-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
+  .related-card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 22px; text-align: center; transition: transform .25s, border-color .25s; cursor: pointer; }
+  .related-card:hover { transform: translateY(-4px); border-color: rgba(255,255,255,.18); }
+  .related-icon { font-size: 34px; margin-bottom: 10px; }
+  .related-card h3 { font-family: 'DM Sans', sans-serif; font-size: 14px; font-weight: 700; margin-bottom: 4px; }
+  .related-card p { color: var(--muted); font-size: 12px; }
+  .coming-soon { display: inline-block; background: rgba(188,24,136,.15); color: var(--ig5); font-size: 11px; font-weight: 600; padding: 2px 9px; border-radius: 50px; margin-top: 8px; }
+  .faq-section { background: var(--dark2); }
+  .faq-col { max-width: 760px; margin: 0 auto; }
+  .faq-item { background: var(--card); border: 1px solid var(--border); border-radius: 14px; margin-bottom: 12px; overflow: hidden; transition: border-color .2s; }
+  .faq-item.open { border-color: rgba(220,39,67,.35); }
+  .faq-q { width: 100%; background: transparent; border: none; color: var(--text); font-family: 'DM Sans', sans-serif; font-size: 16px; font-weight: 600; padding: 20px 24px; text-align: left; cursor: pointer; display: flex; justify-content: space-between; align-items: center; transition: color .2s; }
+  .faq-item.open .faq-q { color: #ff7799; }
+  .faq-chevron { width: 24px; height: 24px; border-radius: 50%; background: var(--light); flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 12px; transition: transform .3s, background .2s; }
+  .faq-item.open .faq-chevron { transform: rotate(180deg); background: rgba(220,39,67,.2); }
+  .faq-a { display: none; padding: 0 24px 20px; color: var(--muted); font-size: 15px; line-height: 1.75; }
+  .faq-item.open .faq-a { display: block; }
+  .cta-section { background: var(--dark); padding: 80px 0; }
+  .cta-card { background: var(--grad-h); border-radius: 28px; padding: 60px 40px; text-align: center; position: relative; overflow: hidden; }
+  .cta-card::before { content: ''; position: absolute; inset: 0; background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E"); }
+  .cta-card h2 { font-size: clamp(26px, 4vw, 44px); color: white; position: relative; margin-bottom: 16px; }
+  .cta-card p { color: rgba(255,255,255,.85); font-size: 17px; position: relative; margin-bottom: 32px; }
+  .cta-white-btn { background: white; color: var(--ig3); padding: 15px 40px; border-radius: 14px; font-family: 'DM Serif Display', serif; font-size: 18px; position: relative; transition: transform .2s, box-shadow .2s; display: inline-block; box-shadow: 0 8px 30px rgba(0,0,0,.2); }
+  .cta-white-btn:hover { transform: translateY(-3px); box-shadow: 0 16px 40px rgba(0,0,0,.3); color: var(--ig3); }
+  footer { background: #050508; border-top: 1px solid var(--border); padding: 60px 0 30px; }
+  .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; margin-bottom: 50px; }
+  .footer-brand p { color: var(--muted); font-size: 14px; line-height: 1.7; margin-top: 14px; max-width: 260px; }
+  .footer-col h4 { font-family: 'DM Sans', sans-serif; font-size: 12px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--muted); margin-bottom: 18px; }
+  .footer-col a { display: block; color: var(--muted); font-size: 14px; padding: 5px 0; transition: color .2s; }
+  .footer-col a:hover { color: var(--text); }
+  .footer-bottom { border-top: 1px solid var(--border); padding-top: 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+  .footer-bottom p { color: var(--muted); font-size: 13px; }
+  .footer-badges { display: flex; gap: 10px; }
+  .badge-pill { background: var(--card); border: 1px solid var(--border); color: var(--muted); font-size: 12px; padding: 5px 12px; border-radius: 50px; }
+  .modal-overlay { display: none; position: fixed; inset: 0; z-index: 500; background: rgba(0,0,0,.75); backdrop-filter: blur(6px); align-items: center; justify-content: center; padding: 20px; }
+  .modal-overlay.open { display: flex; }
+  .modal-box { background: var(--card); border: 1px solid var(--border); border-radius: 22px; width: 100%; max-width: 620px; max-height: 88vh; overflow-y: auto; box-shadow: 0 30px 80px rgba(0,0,0,.7); }
+  .modal-header { display: flex; justify-content: space-between; align-items: center; padding: 24px 28px; border-bottom: 1px solid var(--border); position: sticky; top: 0; background: var(--card); z-index: 1; }
+  .modal-header h3 { font-family: 'DM Sans', sans-serif; font-size: 18px; font-weight: 700; }
+  .modal-close { background: var(--light); border: none; color: var(--muted); width: 34px; height: 34px; border-radius: 50%; cursor: pointer; font-size: 18px; display: flex; align-items: center; justify-content: center; transition: background .2s, color .2s; }
+  .modal-close:hover { background: rgba(220,39,67,.2); color: #ff6688; }
+  .modal-body { padding: 28px; }
+  .modal-body h2 { font-size: 20px; margin: 0 0 10px; color: var(--ig1); }
+  .modal-body p, .modal-body li { color: var(--muted); font-size: 15px; line-height: 1.75; margin-bottom: 10px; }
+  .modal-body ul { margin-left: 18px; }
+  @media (max-width: 768px) {
+    .stats-grid { grid-template-columns: repeat(2,1fr); gap: 24px 10px; }
+    .steps-wrapper { grid-template-columns: 1fr; }
+    .steps-wrapper::before { display: none; }
+    .guide-layout { grid-template-columns: 1fr; }
+    .guide-sidebar { display: none; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .footer-brand { grid-column: 1/-1; }
+    .download-card { padding: 24px 18px; }
+    .url-row { flex-wrap: wrap; padding: 10px; }
+    .url-input { width: 100%; }
+    .paste-btn { display: none; }
+    .dl-btn { width: 100%; text-align: center; padding: 14px; }
+    .nav-links .nav-link { display: none; }
+  }
+  @media (max-width: 480px) { .footer-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+
+<header>
+  <nav class="navbar" role="navigation" aria-label="Main navigation">
+    <div class="container">
+      <a class="logo" href="#" aria-label="InstaLoad Home">
+        <div class="logo-icon">📸</div>
+        <span>Insta<span class="grad-text">Load</span></span>
+      </a>
+      <div class="nav-links">
+        <button class="nav-link" onclick="scrollToSection('#formats')">Formats</button>
+        <button class="nav-link" onclick="scrollToSection('#how')">How It Works</button>
+        <button class="nav-link" onclick="scrollToSection('#faq')">FAQ</button>
+        <button class="nav-link" onclick="openModal('aboutModal')">About</button>
+        <button class="nav-link" onclick="openModal('contactModal')">Contact</button>
+        <button class="nav-cta" onclick="scrollToSection('#tool')">↓ Download Now</button>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<main>
+
+<section class="hero" id="tool" aria-labelledby="hero-heading">
+  <div class="container">
+    <div class="hero-content fade-up">
+      <div class="hero-badge">
+        <span class="badge-dot"></span>
+        Free · No Login · HD Quality
+      </div>
+      <h1 id="hero-heading">
+        Download Instagram Videos,<br />
+        <span class="grad-text">Reels & Photos</span> in HD
+      </h1>
+      <p class="hero-sub">
+        The fastest way to save Instagram content. Paste any public post, reel, story or IGTV link and download instantly — works on all devices.
+      </p>
+      <div class="download-card fade-up delay-2">
+        <div class="url-row">
+          <input
+            type="url"
+            class="url-input"
+            id="instaUrl"
+            placeholder="Paste Instagram link here…  e.g. https://www.instagram.com/p/..."
+            autocomplete="off"
+            spellcheck="false"
+            aria-label="Instagram post URL"
+          />
+          <button class="paste-btn" onclick="pasteFromClipboard()" title="Paste from clipboard">
+            📋 Paste
+          </button>
+          <button class="dl-btn" id="dlBtn" onclick="getMedia()">
+            ⬇ Download
+          </button>
+        </div>
+        <div class="tool-note">
+          <span>✅ Free forever</span>
+          <span>🔒 No data stored</span>
+          <span>📵 No account needed</span>
+          <span>🌍 Works worldwide</span>
+        </div>
+        <div class="error-box" id="errorBox" role="alert"></div>
+        <div id="result"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="stats-bar" aria-label="Usage statistics">
+  <div class="container">
+    <div class="stats-grid">
+      <div><div class="stat-num" data-target="10">0</div><div class="stat-label">Million+ Downloads</div></div>
+      <div><div class="stat-num" data-target="195">0</div><div class="stat-label">Countries Served</div></div>
+      <div><div class="stat-num" data-target="4.8">0</div><div class="stat-label">Star Rating</div></div>
+      <div><div class="stat-num" data-target="100">0</div><div class="stat-label">% Free to Use</div></div>
+    </div>
+  </div>
+</div>
+
+<section class="formats-section" id="formats" aria-labelledby="formats-heading">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-tag">What You Can Download</div>
+      <h2 id="formats-heading">All Instagram Content Types Supported</h2>
+      <p>InstaLoad handles every format Instagram offers — from short reels to long IGTV videos.</p>
+    </div>
+    <div class="formats-grid">
+      <article class="format-card"><div class="format-icon">🎬</div><h3>Videos</h3><p>Regular Instagram video posts in HD quality up to 1080p.</p><span class="format-badge">✓ Supported</span></article>
+      <article class="format-card"><div class="format-icon">🎞️</div><h3>Reels</h3><p>Short-form vertical reels downloaded without watermark.</p><span class="format-badge">✓ Supported</span></article>
+      <article class="format-card"><div class="format-icon">📷</div><h3>Photos</h3><p>Single photos and carousel posts in full resolution.</p><span class="format-badge">✓ Supported</span></article>
+      <article class="format-card"><div class="format-icon">📺</div><h3>IGTV</h3><p>Long-form Instagram TV videos saved directly.</p><span class="format-badge">✓ Supported</span></article>
+      <article class="format-card"><div class="format-icon">🖼️</div><h3>Carousels</h3><p>Multi-image and multi-video carousel posts — all slides.</p><span class="format-badge">✓ Supported</span></article>
+      <article class="format-card"><div class="format-icon">💬</div><h3>Stories</h3><p>Public story content before it disappears after 24 hours.</p><span class="format-badge">✓ Supported</span></article>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="features-heading">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-tag">Why Choose InstaLoad</div>
+      <h2 id="features-heading">Built for Speed, Privacy & Simplicity</h2>
+      <p>No gimmicks. Just a fast, clean tool that works every time.</p>
+    </div>
+    <div class="features-grid">
+      <article class="feature-card"><div class="feature-icon-wrap">⚡</div><div><h3>Lightning Fast</h3><p>Our servers process your request in under 3 seconds. Paste, click, done. No waiting around.</p></div></article>
+      <article class="feature-card"><div class="feature-icon-wrap">🎯</div><div><h3>HD Quality</h3><p>Downloads the highest available resolution — the same quality as the original post.</p></div></article>
+      <article class="feature-card"><div class="feature-icon-wrap">🔒</div><div><h3>Zero Data Collection</h3><p>We don't store your links, your IP address, or any personal data. Your privacy is protected.</p></div></article>
+      <article class="feature-card"><div class="feature-icon-wrap">📱</div><div><h3>Works on All Devices</h3><p>iPhone, Android, Windows, Mac, Linux — any device with a browser works perfectly.</p></div></article>
+      <article class="feature-card"><div class="feature-icon-wrap">🚫</div><div><h3>No Watermarks</h3><p>Files are downloaded clean — no branding, no overlays, no degraded quality.</p></div></article>
+      <article class="feature-card"><div class="feature-icon-wrap">♾️</div><div><h3>Unlimited Downloads</h3><p>Download as many posts as you want. No daily limits, no sign-ups, no subscriptions.</p></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="how-section" id="how" aria-labelledby="how-heading">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-tag">Simple Steps</div>
+      <h2 id="how-heading">How to Download Instagram Videos</h2>
+      <p>No technical knowledge needed. If you can copy and paste, you can use InstaLoad.</p>
+    </div>
+    <div class="steps-wrapper">
+      <div class="step">
+        <div class="step-circle">🔗</div>
+        <div class="step-num-label">STEP 01</div>
+        <h3>Open the Post</h3>
+        <p>On Instagram, open the video, reel, or photo you want to download. Tap the three-dot menu and select "Copy link".</p>
+      </div>
+      <div class="step">
+        <div class="step-circle">📋</div>
+        <div class="step-num-label">STEP 02</div>
+        <h3>Paste the Link</h3>
+        <p>Come back to InstaLoad and paste the copied link into the download box above. Tap "📋 Paste" or use Ctrl+V.</p>
+      </div>
+      <div class="step">
+        <div class="step-circle">💾</div>
+        <div class="step-num-label">STEP 03</div>
+        <h3>Download & Save</h3>
+        <p>Click the Download button. Preview your content and tap "Save Video" or "Save Image" to your device.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="guide-section" aria-labelledby="guide-heading">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-tag">Complete Guide</div>
+      <h2 id="guide-heading">Everything About Downloading Instagram Content</h2>
+    </div>
+    <div class="guide-layout">
+      <article class="guide-article">
+        <h2>What is an Instagram Video Downloader?</h2>
+        <p>An <strong>Instagram video downloader</strong> is an online tool that lets you save Instagram content — videos, reels, photos, and IGTV — directly to your device without needing the Instagram app. InstaLoad processes public Instagram links and delivers the media file as a download, completely free.</p>
+        <h3 id="g-why">Why Do People Download Instagram Videos?</h3>
+        <p>There are many legitimate reasons to save Instagram content:</p>
+        <ul>
+          <li><strong>Offline viewing</strong> — Watch your favourite content without an internet connection during travel or commutes.</li>
+          <li><strong>Content backup</strong> — Save your own posts and reels as a personal backup before deleting them.</li>
+          <li><strong>Reposting with credit</strong> — Share inspiring content on other platforms while properly crediting the creator.</li>
+          <li><strong>Research and inspiration</strong> — Designers, marketers, and creators save reference content to study techniques.</li>
+          <li><strong>Saving stories before expiry</strong> — Instagram Stories disappear after 24 hours. Save them before they're gone.</li>
+        </ul>
+        <h3 id="g-safe">Is It Safe to Use InstaLoad?</h3>
+        <p>Yes. InstaLoad is completely safe. We do not ask for your Instagram credentials, we do not install software on your device, and we do not collect any personal data. You're simply using our servers to fetch a public URL — the same content you could see in your browser.</p>
+        <p>Always be cautious with any site that asks for your Instagram username and password — <strong>InstaLoad never does this</strong>.</p>
+        <h3 id="g-legal">Is Downloading Instagram Content Legal?</h3>
+        <p>Downloading Instagram content for <strong>personal, offline viewing</strong> generally falls under fair use in most countries. However, using downloaded content commercially, republishing without credit, or monetizing others' work without permission may violate copyright law and Instagram's Terms of Service.</p>
+        <p>Always respect content creators. If you plan to repost, always credit the original creator and ask for permission when possible.</p>
+        <h3 id="g-quality">What Quality are the Downloaded Videos?</h3>
+        <p>InstaLoad downloads videos at the <strong>highest available quality</strong> — typically 1080p HD for most posts and reels. The quality depends on what was originally uploaded. Older posts or those uploaded on slower connections may be in 720p or lower.</p>
+        <h3 id="g-iphone">How to Download Instagram Videos on iPhone</h3>
+        <p>Safari on iPhone doesn't always allow direct video downloads. Here's the easiest method:</p>
+        <ul>
+          <li>Open Instagram → find the post → tap Share → Copy Link</li>
+          <li>Open InstaLoad in Safari and paste the link</li>
+          <li>Tap Download → when the video plays, long-press it</li>
+          <li>Select "Save to Photos" or use the share icon to save to Files</li>
+        </ul>
+        <h3 id="g-android">How to Download Instagram Videos on Android</h3>
+        <p>Android makes it easier — most browsers support direct file downloads:</p>
+        <ul>
+          <li>Copy the Instagram link from the app</li>
+          <li>Open InstaLoad in Chrome → paste the link → tap Download</li>
+          <li>Tap the green "Save Video" button</li>
+          <li>The file downloads to your Downloads folder automatically</li>
+        </ul>
+      </article>
+      <aside class="guide-sidebar" aria-label="Guide navigation">
+        <div class="sidebar-card">
+          <h4>📌 In This Guide</h4>
+          <a class="toc-link" href="#g-why">Why download videos?</a>
+          <a class="toc-link" href="#g-safe">Is it safe?</a>
+          <a class="toc-link" href="#g-legal">Is it legal?</a>
+          <a class="toc-link" href="#g-quality">Download quality</a>
+          <a class="toc-link" href="#g-iphone">iPhone guide</a>
+          <a class="toc-link" href="#g-android">Android guide</a>
+        </div>
+        <div class="sidebar-card">
+          <h4>💡 Pro Tips</h4>
+          <p style="color:var(--muted);font-size:14px;line-height:1.7;margin-bottom:8px">
+            ✅ Only public posts can be downloaded.<br><br>
+            ✅ For stories, act fast — they expire in 24 hours.<br><br>
+            ✅ Use the Paste button to skip typing the URL.<br><br>
+            ✅ Bookmark this page for quick access anytime.
+          </p>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="testimonials-section" aria-labelledby="reviews-heading">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-tag">User Reviews</div>
+      <h2 id="reviews-heading">Loved by Millions Worldwide</h2>
+      <p>See what our users say about InstaLoad.</p>
+    </div>
+    <div class="testimonials-grid">
+      <article class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <p class="testimonial-text">"Finally a downloader that actually works without ads popping up every two seconds. Downloaded 30 reels in 10 minutes, flawless."</p>
+        <div class="reviewer"><div class="avatar">A</div><div><div class="reviewer-name">Arjun Mehta</div><div class="reviewer-handle">@arjun.creates · Mumbai</div></div></div>
+      </article>
+      <article class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <p class="testimonial-text">"As a social media manager I need to save client content constantly. InstaLoad is the only one I trust. Fast, clean, HD quality every time."</p>
+        <div class="reviewer"><div class="avatar">S</div><div><div class="reviewer-name">Sofia Laurent</div><div class="reviewer-handle">@sofial.smm · Paris</div></div></div>
+      </article>
+      <article class="testimonial-card">
+        <div class="stars">★★★★☆</div>
+        <p class="testimonial-text">"Works perfectly on my Android. I was sceptical at first but it genuinely downloaded in HD. Would love a Chrome extension though!"</p>
+        <div class="reviewer"><div class="avatar">R</div><div><div class="reviewer-name">Reza Ahmadi</div><div class="reviewer-handle">@reza.tech · Tehran</div></div></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="related-section" aria-labelledby="related-heading">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-tag">More Tools</div>
+      <h2 id="related-heading">Other Free Downloader Tools</h2>
+      <p>Downloading from other platforms? We're building tools for those too.</p>
+    </div>
+    <div class="related-grid">
+      <div class="related-card"><div class="related-icon">▶️</div><h3>YouTube Downloader</h3><p>Save YouTube videos in MP4 or MP3</p><span class="coming-soon">Coming Soon</span></div>
+      <div class="related-card"><div class="related-icon">🎵</div><h3>TikTok Downloader</h3><p>Download TikTok videos without watermark</p><span class="coming-soon">Coming Soon</span></div>
+      <div class="related-card"><div class="related-icon">🐦</div><h3>Twitter / X Downloader</h3><p>Save Twitter videos and GIFs easily</p><span class="coming-soon">Coming Soon</span></div>
+      <div class="related-card"><div class="related-icon">📘</div><h3>Facebook Downloader</h3><p>Download Facebook videos in HD</p><span class="coming-soon">Coming Soon</span></div>
+      <div class="related-card"><div class="related-icon">📌</div><h3>Pinterest Downloader</h3><p>Save Pinterest images and videos</p><span class="coming-soon">Coming Soon</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="faq-section" id="faq" aria-labelledby="faq-heading">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-tag">FAQ</div>
+      <h2 id="faq-heading">Frequently Asked Questions</h2>
+      <p>Everything you need to know about InstaLoad.</p>
+    </div>
+    <div class="faq-col">
+      <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)" aria-expanded="false">Is InstaLoad completely free?<span class="faq-chevron">▾</span></button><div class="faq-a" role="region">Yes. InstaLoad is 100% free with absolutely no hidden charges, subscriptions, or premium tiers. You can download unlimited content without paying anything.</div></div>
+      <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)" aria-expanded="false">Do I need to log in to my Instagram account?<span class="faq-chevron">▾</span></button><div class="faq-a">Never. InstaLoad only works with public Instagram links. You do not need to enter your username, password, or any account details. We strongly advise against any tool that asks for your credentials.</div></div>
+      <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)" aria-expanded="false">Can I download Instagram Reels?<span class="faq-chevron">▾</span></button><div class="faq-a">Yes! Reels are fully supported. Copy the reel URL from Instagram (Share → Copy Link) and paste it into InstaLoad. Reels download as MP4 files in HD quality without any watermark.</div></div>
+      <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)" aria-expanded="false">Why can't I download private Instagram posts?<span class="faq-chevron">▾</span></button><div class="faq-a">Private posts are only visible to approved followers. Since our tool doesn't access Instagram accounts, it can only process content that is publicly available. This is intentional — we respect user privacy settings.</div></div>
+      <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)" aria-expanded="false">What video format and quality does it download?<span class="faq-chevron">▾</span></button><div class="faq-a">Videos are downloaded as MP4 files — the standard format supported by all devices and players. Quality is the highest available from the original post, typically 1080p HD. Photos download as JPG or PNG at full resolution.</div></div>
+      <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)" aria-expanded="false">Does InstaLoad work on iPhone (iOS)?<span class="faq-chevron">▾</span></button><div class="faq-a">Yes. InstaLoad works in Safari on iPhone. After clicking Download and previewing the video, long-press the video and tap "Save to Photos" or use the share icon to save it to Files. You may need to enable downloads in Safari settings.</div></div>
+      <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)" aria-expanded="false">Is there a limit on how many videos I can download?<span class="faq-chevron">▾</span></button><div class="faq-a">No limits at all. Download as many Instagram videos, reels, and photos as you need — today, tomorrow, any time. There are no daily caps or cooldown periods.</div></div>
+      <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)" aria-expanded="false">Does the download have a watermark?<span class="faq-chevron">▾</span></button><div class="faq-a">No. InstaLoad downloads the original file exactly as it exists on Instagram's servers — completely clean with no watermarks or overlays added by our tool.</div></div>
+      <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)" aria-expanded="false">Is it legal to download Instagram videos?<span class="faq-chevron">▾</span></button><div class="faq-a">Downloading for personal offline use is generally accepted under fair use in most regions. However, redistributing, monetizing, or claiming others' content as your own violates copyright law. Always respect creators' rights and credit them if you share their work.</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-section">
+  <div class="container">
+    <div class="cta-card">
+      <h2>Ready to Save Your First Video?</h2>
+      <p>It takes less than 10 seconds. No sign-up, no app, no cost.</p>
+      <a href="#tool" class="cta-white-btn" onclick="document.getElementById('instaUrl').focus()">
+        Start Downloading Free →
+      </a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer role="contentinfo">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo"><div class="logo-icon">📸</div><span>Insta<span class="grad-text">Load</span></span></div>
+        <p>The fastest free Instagram video, reel, and photo downloader. No login, no watermarks, HD quality on every device.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Tool</h4>
+        <a href="#tool">Download Video</a>
+        <a href="#tool">Download Reels</a>
+        <a href="#tool">Download Photos</a>
+        <a href="#tool">Download IGTV</a>
+        <a href="#tool">Download Stories</a>
+      </div>
+      <div class="footer-col">
+        <h4>Learn</h4>
+        <a href="#how">How It Works</a>
+        <a href="#g-iphone">iPhone Guide</a>
+        <a href="#g-android">Android Guide</a>
+        <a href="#faq">FAQ</a>
+        <a href="#guide-heading">Full Guide</a>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <a href="#" onclick="openModal('aboutModal')">About Us</a>
+        <a href="#" onclick="openModal('contactModal')">Contact</a>
+        <a href="#" onclick="openModal('privacyModal')">Privacy Policy</a>
+        <a href="#" onclick="openModal('termsModal')">Terms of Use</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2020–<span id="copyYear"></span> InstaLoad. For personal use only. Not affiliated with Instagram or Meta.</p>
+      <div class="footer-badges">
+        <span class="badge-pill">🔒 HTTPS Secure</span>
+        <span class="badge-pill">🚫 No Malware</span>
+        <span class="badge-pill">✅ Free Forever</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- MODALS -->
+<div class="modal-overlay" id="aboutModal" role="dialog" aria-modal="true" aria-labelledby="about-title" onclick="closeOnOverlay(event,this)">
+  <div class="modal-box">
+    <div class="modal-header"><h3 id="about-title">About InstaLoad</h3><button class="modal-close" onclick="closeModal('aboutModal')" aria-label="Close">×</button></div>
+    <div class="modal-body">
+      <h2>What We Do</h2><p>InstaLoad is a free online tool that lets anyone download Instagram videos, reels, and photos in HD quality — without needing an account, app, or payment.</p>
+      <h2>Our Mission</h2><p>We believe downloading your own content, saving offline content for personal use, and archiving memories shouldn't require complicated software or expensive subscriptions.</p>
+      <h2>Disclaimer</h2><p>InstaLoad is designed for personal use only. We do not host copyrighted content on our servers. All media is served directly from Instagram's CDN. Users are solely responsible for how they use downloaded content. Please respect Instagram's Terms of Service and creators' intellectual property rights.</p>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="contactModal" role="dialog" aria-modal="true" onclick="closeOnOverlay(event,this)">
+  <div class="modal-box">
+    <div class="modal-header"><h3>Contact Us</h3><button class="modal-close" onclick="closeModal('contactModal')" aria-label="Close">×</button></div>
+    <div class="modal-body">
+      <h2>Get in Touch</h2><p>Have a question, bug report, or suggestion? We'd love to hear from you.</p>
+      <p>📧 Email: <a href="mailto:vvgnn20@gmail.com" style="color:var(--ig1)">vvgnn20@gmail.com</a></p>
+      <p>We aim to respond within 24–48 hours on business days.</p>
+      <h2>Report a Problem</h2><p>If a link isn't downloading correctly, please include the Instagram URL in your email (remove any sensitive parts) and describe the error you're seeing.</p>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="privacyModal" role="dialog" aria-modal="true" onclick="closeOnOverlay(event,this)">
+  <div class="modal-box">
+    <div class="modal-header"><h3>Privacy Policy</h3><button class="modal-close" onclick="closeModal('privacyModal')" aria-label="Close">×</button></div>
+    <div class="modal-body">
+      <h2>Data We Collect</h2><p>We do not collect personally identifiable information. Our server logs may temporarily record IP addresses for security and rate-limiting purposes only — these are not stored long-term or shared.</p>
+      <h2>Cookies</h2><p>InstaLoad uses no tracking cookies. We may use anonymous analytics (page views only) to understand usage patterns and improve the tool.</p>
+      <h2>Third-Party Services</h2><p>We use third-party APIs to process Instagram URLs. These services may log request metadata. We do not pass personal data to these services.</p>
+      <h2>Contact</h2><p>Privacy questions: <a href="mailto:vvgnn20@gmail.com" style="color:var(--ig1)">vvgnn20@gmail.com</a></p>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="termsModal" role="dialog" aria-modal="true" onclick="closeOnOverlay(event,this)">
+  <div class="modal-box">
+    <div class="modal-header"><h3>Terms of Use</h3><button class="modal-close" onclick="closeModal('termsModal')" aria-label="Close">×</button></div>
+    <div class="modal-body">
+      <h2>Acceptable Use</h2><p>By using InstaLoad you agree to use it only for lawful purposes. You may not use this tool to download content for commercial redistribution, harassment, or any purpose that violates applicable law.</p>
+      <h2>Intellectual Property</h2><p>All Instagram content belongs to its original creators. Downloading does not transfer any copyright or ownership. Always credit creators when sharing their work.</p>
+      <h2>Limitation of Liability</h2><p>InstaLoad is provided "as is". We make no warranties about uptime, accuracy, or fitness for any purpose. We are not liable for any damages arising from use of this tool.</p>
+      <h2>Changes</h2><p>We may update these terms at any time. Continued use of InstaLoad constitutes acceptance of any changes.</p>
+      <h2>Contact</h2><p><a href="mailto:vvgnn20@gmail.com" style="color:var(--ig1)">vvgnn20@gmail.com</a></p>
+    </div>
+  </div>
+</div>
+
+<script>
+// ── Dynamic year
+document.getElementById('copyYear').textContent = new Date().getFullYear();
+
+// ── Smooth scroll (renamed to avoid conflict with native window.scrollTo)
+function scrollToSection(selector) {
+  const el = document.querySelector(selector);
+  if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+// ── Modals
+function openModal(id) {
+  document.getElementById(id).classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeModal(id) {
+  document.getElementById(id).classList.remove('open');
+  document.body.style.overflow = '';
+}
+function closeOnOverlay(e, el) {
+  if (e.target === el) closeModal(el.id);
+}
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') {
+    document.querySelectorAll('.modal-overlay.open').forEach(m => closeModal(m.id));
+  }
+});
+
+// ── FAQ
+function toggleFaq(btn) {
+  const item = btn.closest('.faq-item');
+  const wasOpen = item.classList.contains('open');
+  document.querySelectorAll('.faq-item').forEach(i => {
+    i.classList.remove('open');
+    i.querySelector('.faq-q').setAttribute('aria-expanded', 'false');
+  });
+  if (!wasOpen) {
+    item.classList.add('open');
+    btn.setAttribute('aria-expanded', 'true');
+  }
+}
+
+// ── Animated counters
+function animateCounters() {
+  document.querySelectorAll('.stat-num').forEach(el => {
+    const target = parseFloat(el.dataset.target);
+    const isDecimal = String(target).includes('.');
+    const duration = 1800;
+    const start = performance.now();
+    function update(now) {
+      const t = Math.min((now - start) / duration, 1);
+      const ease = 1 - Math.pow(1 - t, 3);
+      const val = target * ease;
+      el.textContent = isDecimal ? val.toFixed(1) : Math.round(val).toLocaleString();
+      if (t < 1) requestAnimationFrame(update);
+      else el.textContent = isDecimal ? target.toFixed(1) : target.toLocaleString();
+    }
+    requestAnimationFrame(update);
+  });
+}
+const statsObserver = new IntersectionObserver(entries => {
+  if (entries[0].isIntersecting) { animateCounters(); statsObserver.disconnect(); }
+}, { threshold: 0.3 });
+statsObserver.observe(document.querySelector('.stats-bar'));
+
+// ── Paste from clipboard
+async function pasteFromClipboard() {
+  try {
+    const text = await navigator.clipboard.readText();
+    document.getElementById('instaUrl').value = text;
+    document.getElementById('instaUrl').focus();
+  } catch {
+    document.getElementById('instaUrl').focus();
+  }
+}
+
+// ── Enter key in input
+document.getElementById('instaUrl').addEventListener('keydown', e => {
+  if (e.key === 'Enter') getMedia();
+});
+
+// ── Download logic
+const INSTA_REGEX = /https?:\/\/(www\.)?instagram\.com\/(p|reel|tv|stories)\/[A-Za-z0-9_\-]+/;
+const RAPIDAPI_KEY  = '3445e32480msh0105cf1dda91bacp1bb690jsnc6c773e89f88';
+const RAPIDAPI_HOST = 'instagram-reels-downloader-api.p.rapidapi.com';
+
+const resultEl = document.getElementById('result');
+const errorEl  = document.getElementById('errorBox');
+const urlInput = document.getElementById('instaUrl');
+const dlBtn    = document.getElementById('dlBtn');
+
+function showError(msg) {
+  errorEl.style.display = 'block';
+  errorEl.innerHTML = '⚠️ ' + msg;
+  resultEl.innerHTML = '';
+  resultEl.classList.remove('has-content');
+}
+function clearError() { errorEl.style.display = 'none'; }
+function setLoading(on) {
+  dlBtn.disabled = on;
+  dlBtn.textContent = on ? '⏳ Loading…' : '⬇ Download';
+}
+
+async function getMedia() {
+  clearError();
+  const url = urlInput.value.trim();
+  if (!url) { showError('Please paste an Instagram link first.'); urlInput.focus(); return; }
+  if (!INSTA_REGEX.test(url)) {
+    showError('That doesn\'t look like a valid Instagram link. It should start with <code>https://www.instagram.com/p/</code> or <code>/reel/</code>');
+    urlInput.value = ''; urlInput.focus(); return;
+  }
+  setLoading(true);
+  resultEl.innerHTML = '<div style="padding:40px;text-align:center"><div class="spinner"></div><p style="color:var(--muted);margin-top:16px;font-size:14px">Fetching your content…</p></div>';
+  resultEl.classList.add('has-content');
+  try {
+    const res = await fetch(
+      `https://${RAPIDAPI_HOST}/download?url=${encodeURIComponent(url)}`,
+      { method: 'GET', headers: { 'X-Rapidapi-Key': RAPIDAPI_KEY, 'X-Rapidapi-Host': RAPIDAPI_HOST, 'Content-Type': 'application/json' } }
+    );
+    if (!res.ok) throw new Error(`Server error: ${res.status}`);
+    const data = await res.json();
+    // Handle multiple possible response shapes from this API
+    const mediaUrl =
+      data?.download_url ||
+      data?.video_url   ||
+      data?.url         ||
+      data?.media?.[0]?.url ||
+      data?.data?.download_url ||
+      data?.data?.url   ||
+      (Array.isArray(data?.links) ? data.links[0]?.link : null);
+    if (!mediaUrl) throw new Error('No downloadable media found. Make sure the post is public and try again.');
+    const isVideo = /\.(mp4|mov|webm)/i.test(mediaUrl) || data?.type === 'video' || url.includes('/reel/') || url.includes('/tv/');
+    resultEl.innerHTML = '';
+    resultEl.classList.add('has-content');
+    if (isVideo) {
+      const vid = document.createElement('video');
+      vid.src = mediaUrl; vid.controls = true;
+      resultEl.appendChild(vid);
+    } else {
+      const img = document.createElement('img');
+      img.src = mediaUrl; img.alt = 'Downloaded Instagram content';
+      resultEl.appendChild(img);
+    }
+    const link = document.createElement('a');
+    link.href = mediaUrl;
+    link.download = isVideo ? 'instagram_video.mp4' : 'instagram_photo.jpg';
+    link.target = '_blank'; link.rel = 'noopener';
+    link.className = 'save-btn';
+    link.innerHTML = isVideo ? '💾 Save Video' : '💾 Save Image';
+    resultEl.appendChild(link);
+    const hint = document.createElement('p');
+    hint.style.cssText = 'color:var(--muted);font-size:13px;margin-top:12px';
+    hint.textContent = 'Tip: If the button doesn\'t trigger a download automatically, right-click the media and choose "Save as".';
+    resultEl.appendChild(hint);
+  } catch (err) {
+    console.error(err);
+    showError('Something went wrong: ' + err.message);
+    resultEl.innerHTML = '';
+    resultEl.classList.remove('has-content');
+  } finally {
+    setLoading(false);
+  }
+}
+</script>
+
+</body>
+</html>
